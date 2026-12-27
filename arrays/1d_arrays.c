@@ -1,21 +1,21 @@
-//1d_arrays.c 
+// 1d_arrays.c
 /*
-An array is a sequence of
-char or int, written something
-like char test[5] or int test[5]
-the number in square brackets
-indicates the number of elements in the array.
+An array stores a fixed number of elements of one type.
+The number inside [] is the number of elements, not the
+maximum string length by itself: a C string also needs '\0'.
 */
 #include <stdio.h>
 
-int main() {
-char test[5];
-scanf("%s", &test);
-printf("%s", test);
-/*
-If you enter, for example, hello, it 
-is displayed on the screen, but if the
-word contains more than the specified
-value, a buffer overflow will occur.
-*/
+int main(void)
+{
+    char test[5];
+
+    printf("Enter a word (up to 4 characters): ");
+    if (scanf("%4s", test) != 1) {
+        fprintf(stderr, "Input error.\\n");
+        return 1;
+    }
+
+    printf("You entered: %s\\n", test);
+    return 0;
 }
