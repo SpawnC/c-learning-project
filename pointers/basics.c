@@ -1,30 +1,28 @@
-//basics.c
+// basics.c
 /*
-A pointer is a variable that stores the
-address of another variable in memory
-Instead of storing a number or letter
-a pointer stores the memory address
-of that variable.
-*/
-/*
-the value of a variable can be
-changed absolutely correctly using pointers
+A pointer is an object that stores the address of another object.
+The type of the pointer determines what kind of object it points to.
 */
 #include <stdio.h>
 
-int main() {
+int main(void)
+{
     int test = 128;
-    int *pointer = &test;
+    int *pointer = &test;  // & obtains test's address.
+
     /*
-    * in init says that this variable is a pointer
-    & takes the address of the variable
-    * in the code takes the value and not the address
+    In a declaration, * means "pointer to".
+    In an expression, * dereferences a pointer: it accesses
+    the object at the stored address.
     */
     *pointer = 255;
-    printf("%d", *pointer); //255
-    printf("%d\n", test); //255 too because the pointer modifies the original variable
-    //The value of a variable can be changed via a pointer
-    printf("%p", *pointer); //0xff (address of variable test) %p
+
+    printf("Value through pointer: %d\\n", *pointer);
+    printf("Original variable: %d\\n", test);
+
+    // %p prints an address. Its argument must have type void *.
+    printf("Address of test: %p\\n", (void *)pointer);
+    printf("Address using &: %p\\n", (void *)&test);
+
     return 0;
-    //Pointers are the basis of all memory management
 }
