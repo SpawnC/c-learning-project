@@ -13,7 +13,7 @@ long, signed, and unsigned.
 */
 //char stores one character, usually 1 byte
 //int stores a number, usually 4 bytes
-//float stores a floating-point number, usually 8 bytes
+//float stores a floating-point number; its size is implementation-defined (commonly 4 bytes)
 //void a type without values, used to indicate that
 //function has no return value.
 /*
@@ -41,5 +41,3 @@ int main() {
     unsigned int uu = 50U;
     return 0;
 }
-
-
