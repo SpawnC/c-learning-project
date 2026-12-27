@@ -1,57 +1,18 @@
-//scope.c
+// scope.c
 /*
-Global variables are variables
-that are not in a function and
-are visible to everyone
+A global variable is declared outside every function.
+A local variable is declared inside a block and is only
+in scope from its declaration to the end of that block.
 */
-/*
-and the local one is the
-one that is located, for
-example, in the main function
-and any other, that is, the one
-that is located inside {}
-*/
-/*
-both global and local variables
-are declared like this: datatype name = value;
-*/
-#include <studio.h>
+#include <stdio.h>
 
-int global = 25; //global variable
+int global = 25;
 
-int main() {
-    int local = 50; //local
+int main(void)
+{
+    int local = 50;
+
+    printf("Global: %d\\n", global);
+    printf("Local: %d\\n", local);
     return 0;
 }
-/*
-The advantage of global
-variables is that they
-can be used in any function.
-*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
